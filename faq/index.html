@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Answers to common DeskTitle questions: where names are stored, Mission Control settings, the menu bar, and uninstalling.">
+<link rel="icon" type="image/png" href="../favicon.png">
+<title>DeskTitle FAQ</title>
+<style>
+  /* DeskTitle site styles, matching the Rows design system tokens (neutral monochrome theme). Flat surfaces, hairline borders, no shadows or gradients. */
+  :root {
+    /* radius */
+    --radius-tiny: 4px;
+    --radius-control: 12px;
+    --radius-card: 28px;
+
+    /* spacing */
+    --space-1: 2px;
+    --space-2: 4px;
+    --space-3: 8px;
+    --space-4: 12px;
+    --space-5: 16px;
+    --space-6: 20px;
+    --space-7: 28px;
+
+    /* strokes and heights */
+    --stroke-hairline: 1px;
+    --height-compact: 44px;
+
+    /* colour roles: light */
+    --surface-page: #F5F5F6;
+    --surface-card: #FAFAFA;
+    --surface-raised: #FFFFFF;
+    --border: rgba(142, 142, 147, 0.19);
+    --text: #000000;
+    --text-muted: #6C6C70;
+    --accent: #000000;
+    --text-on-accent: #FFFFFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --surface-page: #000000;
+      --surface-card: #1C1C1E;
+      --surface-raised: #2C2C2E;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #FFFFFF;
+      --text-muted: #9E9EA3;
+      --accent: #FFFFFF;
+      --text-on-accent: #000000;
+    }
+  }
+  :root[data-theme="dark"] {
+    --surface-page: #000000;
+    --surface-card: #1C1C1E;
+    --surface-raised: #2C2C2E;
+    --border: rgba(255, 255, 255, 0.12);
+    --text: #FFFFFF;
+    --text-muted: #9E9EA3;
+    --accent: #FFFFFF;
+    --text-on-accent: #000000;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--surface-page);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    font-size: 17px;          /* type.body */
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: var(--space-7) var(--space-5) calc(var(--space-7) * 2);
+  }
+
+  .app-icon {
+    display: block;
+    width: 72px;
+    height: 72px;
+    margin-bottom: var(--space-6);
+  }
+
+  /* type.display */
+  h1 {
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin: 0 0 var(--space-3);
+  }
+
+  /* type.caption */
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin: 0 0 var(--space-7);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* Cards: surface.card, hairline border, radius.card, space.5 padding */
+  .card {
+    background: var(--surface-card);
+    border: var(--stroke-hairline) solid var(--border);
+    border-radius: var(--radius-card);
+    padding: var(--space-5);
+  }
+
+  .summary { margin-bottom: var(--space-7); }
+  .summary .tag {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--text-on-accent);
+    border-radius: var(--radius-control);
+    padding: var(--space-2) var(--space-4);
+    margin-bottom: var(--space-4);
+    font-size: 13px;          /* type.footnote, semibold */
+    font-weight: 600;
+  }
+  .summary p { color: var(--text); }
+
+  /* Contents: solid chips, 44pt tap height */
+  nav.toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-7);
+  }
+  nav.toc a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--height-compact);
+    padding: 0 var(--space-5);
+    background: var(--surface-card);
+    border: var(--stroke-hairline) solid var(--border);
+    border-radius: var(--radius-control);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 15px;          /* type.secondary */
+  }
+  nav.toc a:hover { background: var(--surface-raised); }
+  nav.toc a:focus-visible, a.inline:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  section {
+    margin-bottom: var(--space-7);
+    scroll-margin-top: var(--space-7);
+  }
+
+  /* type.title */
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin: 0 0 var(--space-4);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  h2 .num {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 var(--space-3);
+    background: var(--accent);
+    color: var(--text-on-accent);
+    border-radius: var(--radius-control);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  p { margin: 0 0 var(--space-4); color: var(--text-muted); }
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--text); font-weight: 600; }
+
+  ul { margin: 0 0 var(--space-4); padding-left: var(--space-6); color: var(--text-muted); }
+  ul:last-child { margin-bottom: 0; }
+  li { margin-bottom: var(--space-3); }
+  li:last-child { margin-bottom: 0; }
+  li::marker { color: var(--accent); }
+
+  /* Fact rows: surface.raised items sitting on the card */
+  .facts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin: var(--space-4) 0;
+  }
+  .fact-row {
+    background: var(--surface-raised);
+    border: var(--stroke-hairline) solid var(--border);
+    border-radius: var(--radius-control);
+    padding: var(--space-4) var(--space-5);
+    display: flex;
+    gap: var(--space-5);
+    font-size: 15px;          /* type.secondary */
+  }
+  .fact-row .label {
+    flex: 0 0 150px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .fact-row .value { color: var(--text); }
+
+  a.inline {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* type.caption */
+  footer {
+    margin-top: var(--space-7);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* Support page additions */
+  .contact-card .facts { margin-bottom: 0; }
+  .faq { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-4); }
+  .faq .fact-row { flex-direction: column; gap: var(--space-2); }
+  .faq .q { color: var(--text); font-weight: 600; }
+  .faq .a { color: var(--text-muted); }
+
+
+  /* Site pages: the same chip style as the contents row, the current page filled */
+  nav.site {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-7);
+  }
+  nav.site a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--height-compact);
+    padding: 0 var(--space-5);
+    background: var(--surface-card);
+    border: var(--stroke-hairline) solid var(--border);
+    border-radius: var(--radius-control);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  nav.site a:hover { background: var(--surface-raised); }
+  nav.site a[aria-current="page"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--text-on-accent);
+  }
+  nav.site a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.9em;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+  .fact-row .value { overflow-wrap: anywhere; }
+  .placeholder { color: var(--text-muted); font-style: italic; }
+
+  @media (max-width: 520px) {
+    h1 { font-size: 30px; }
+    .fact-row { flex-direction: column; gap: var(--space-2); }
+    .fact-row .label { flex: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <img class="app-icon" src="../icon.png" width="72" height="72" alt="DeskTitle app icon">
+  <h1>DeskTitle FAQ</h1>
+  <div class="meta">
+    <span>App: DeskTitle</span>
+    <span>Contact: noahtodd07@icloud.com</span>
+  </div>
+
+  <nav class="site" aria-label="Pages">
+    <a href="../">Home</a>
+    <a href="../support/">Support</a>
+    <a href="../privacy/">Privacy Policy</a>
+    <a href="../faq/" aria-current="page">FAQ</a>
+  </nav>
+
+<div class="card summary">
+    <span class="tag">Quick answers</span>
+    <p>Common questions about DeskTitle. If yours isn't here, see <a class="inline" href="../support/">Support</a>.</p>
+  </div>
+
+  <section class="card">
+    <h2><span class="num">01</span>Frequently asked questions</h2>
+    <div class="faq">
+      <div class="fact-row">
+        <div class="q">Where are my desktop names stored?</div>
+        <div class="a">On your Mac, in DeskTitle's own container: <code>~/Library/Containers/com.noahtodd.DeskTitle/</code>. They're never uploaded anywhere.</div>
+      </div>
+      <div class="fact-row">
+        <div class="q">Why did my names end up on the wrong desktops?</div>
+        <div class="a">macOS can reorder your desktops by how recently you used them, which moves them out from under their names. Turn this off: open <strong>System Settings &gt; Desktop &amp; Dock</strong>, scroll to <strong>Mission Control</strong>, and turn off <strong>Automatically rearrange Spaces based on most recent use</strong>. DeskTitle shows a warning in Settings while it's on, with a button that opens the right page.</div>
+      </div>
+      <div class="fact-row">
+        <div class="q">I can't see the desktop name in my menu bar.</div>
+        <div class="a">When the menu bar is crowded, macOS hides the items that don't fit. On a MacBook with a notch, they can end up hidden behind it. Quit or remove a few other menu bar apps to make room. You can also hold Command (⌘) and drag DeskTitle's item further right, or set <strong>Menu bar</strong> in Settings to <strong>Desktop number</strong> to make it shorter. The pop-up still shows the name when you switch desktops.</div>
+      </div>
+      <div class="fact-row">
+        <div class="q">Can I name full-screen apps or Split View?</div>
+        <div class="a">No. Full-screen apps and Split View get their own temporary spaces from macOS, and those can't be named. DeskTitle names your regular desktops only.</div>
+      </div>
+      <div class="fact-row">
+        <div class="q">How do I make DeskTitle start when I log in?</div>
+        <div class="a">Turn on <strong>Launch at login</strong> in DeskTitle's Settings. You can also check it in <strong>System Settings &gt; General &gt; Login Items &amp; Extensions</strong>.</div>
+      </div>
+      <div class="fact-row">
+        <div class="q">How do I uninstall DeskTitle?</div>
+        <div class="a">Quit DeskTitle, then drag it from Applications to the Bin (Trash). Your names and notes are kept in <code>~/Library/Containers/com.noahtodd.DeskTitle/</code>, so delete that folder too if you want them gone. If you leave it, your names will come back if you reinstall.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>DeskTitle is developed independently. © 2026 Noah Todd</footer>
+</div>
+
+</body>
+</html>
